@@ -111,15 +111,15 @@ MCP server (stdlib-only): `python3 -m wa_template_guard.mcp_server`
 with `check_template`, `estimate_cost`, `simulate_window` tools.
 See [docs/install.md](docs/install.md) and [docs/usage.md](docs/usage.md).
 
-## Honest limitations
+## Limitations
 
 - **Passing ≠ Meta approval.** Meta's review also judges meaning and
   policy. This catches the common, expensive mistakes early.
 - Rule/phrase-based: a cleverly-worded promotion with no known phrases
   can slip through; unusual transactional wording can be flagged.
-  The 26 bundled samples are author-written test cases, not a corpus of
-  real business templates — real-template reports are the most valuable
-  issues, see [CONTRIBUTING.md](CONTRIBUTING.md).
+  Found a case it gets wrong? Open an issue or send a pull request —
+  real-template reports make the rules better for everyone, see
+  [CONTRIBUTING.md](CONTRIBUTING.md).
 - India INR rates only (Meta card eff. 1 Oct 2026, verified
   25 Dec 2026, next check 1 Apr 2027 — see
   [docs/rate-card-updates.md](docs/rate-card-updates.md)). Meta changes
