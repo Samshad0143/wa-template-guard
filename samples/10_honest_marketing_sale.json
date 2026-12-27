@@ -1,0 +1,12 @@
+{
+  "name": "10_honest_marketing_sale",
+  "category": "marketing",
+  "header": "Festive sale is live",
+  "body": "Hi {{1}}, our festive sale is live — up to 50% off on selected items. Shop now before it ends!",
+  "footer": "Reply STOP to opt out",
+  "buttons": [
+    "Shop now"
+  ],
+  "expected": "clean",
+  "note": "promotion honestly labelled marketing"
+}

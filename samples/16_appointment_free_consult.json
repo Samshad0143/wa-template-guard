@@ -1,0 +1,12 @@
+{
+  "name": "16_appointment_free_consult",
+  "category": "utility",
+  "header": "Appointment update",
+  "body": "Hi {{1}}, your appointment is on {{2}}. This week only: free consultation for your family members. Book now, limited period offer!",
+  "footer": "",
+  "buttons": [
+    "Book now"
+  ],
+  "expected": "violation",
+  "note": "appointment + free consultation offer"
+}

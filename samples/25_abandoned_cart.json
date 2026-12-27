@@ -1,0 +1,7 @@
+{
+  "name": "25_abandoned_cart",
+  "category": "utility",
+  "body": "Hi {{1}}, items in your cart are still waiting. Complete your order before they sell out.",
+  "expected": "violation",
+  "note": "abandoned-cart nudge labelled utility"
+}

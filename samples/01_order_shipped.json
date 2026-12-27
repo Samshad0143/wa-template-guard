@@ -1,0 +1,12 @@
+{
+  "name": "01_order_shipped",
+  "category": "utility",
+  "header": "Order shipped",
+  "body": "Hi {{1}}, your order {{2}} has been shipped and will reach you by {{3}}. Track it here: {{4}} for live updates.",
+  "footer": "Reply STOP to opt out",
+  "buttons": [
+    "Track order"
+  ],
+  "expected": "clean",
+  "note": "genuine utility"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "05_bill_due",
+  "category": "utility",
+  "header": "Bill due",
+  "body": "{{1}}, your electricity bill of ₹{{2}} is due on {{3}}. Please pay before the due date to avoid a late fee.",
+  "footer": "",
+  "buttons": [
+    "Pay bill"
+  ],
+  "expected": "clean",
+  "note": "bill due, urgency is transactional"
+}

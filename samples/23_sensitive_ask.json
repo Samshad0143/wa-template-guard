@@ -1,0 +1,7 @@
+{
+  "name": "23_sensitive_ask",
+  "category": "utility",
+  "body": "Dear customer, to verify your account please share your OTP and card number with our agent. Your account update is pending.",
+  "expected": "violation",
+  "note": "asks for OTP + card number"
+}

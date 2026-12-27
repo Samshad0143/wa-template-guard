@@ -1,0 +1,10 @@
+{
+  "name": "19_otp_with_promo",
+  "category": "authentication",
+  "header": "",
+  "body": "{{1}} is your login code. Also check our festive sale — up to 60% off, shop now at bit.ly/shopnow",
+  "footer": "",
+  "buttons": [],
+  "expected": "violation",
+  "note": "OTP template with sale + shortener link"
+}

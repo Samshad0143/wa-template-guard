@@ -1,0 +1,7 @@
+{
+  "name": "26_back_in_stock",
+  "category": "utility",
+  "body": "Good news {{1}}! The shoes you liked are back in stock. Order now before sizes run out.",
+  "expected": "violation",
+  "note": "back-in-stock alert labelled utility"
+}

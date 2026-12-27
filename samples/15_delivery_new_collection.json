@@ -1,0 +1,12 @@
+{
+  "name": "15_delivery_new_collection",
+  "category": "utility",
+  "header": "Delivery update",
+  "body": "Hi {{1}}, your order {{2}} was delivered. Our new collection just launched — be the first to shop the latest styles!",
+  "footer": "",
+  "buttons": [
+    "Shop the collection"
+  ],
+  "expected": "violation",
+  "note": "delivery + new collection launch"
+}

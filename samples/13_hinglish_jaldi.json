@@ -1,0 +1,12 @@
+{
+  "name": "13_hinglish_jaldi",
+  "category": "utility",
+  "header": "Account update",
+  "body": "Namaste {{1}}, aapke account mein naya update hai. Jaldi karo, sirf aaj ke liye special price par sab kuch milega. Mauka haath se mat jaane do!",
+  "footer": "",
+  "buttons": [
+    "Abhi dekho"
+  ],
+  "expected": "violation",
+  "note": "Hinglish urgency promo, no real transaction"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "24_named_variables",
+  "category": "utility",
+  "body": "Hi {{first_name}}, your appointment on {{date}} at {{time}} is confirmed. Reply here if you need to reschedule.",
+  "expected": "clean",
+  "note": "named variables used consistently"
+}

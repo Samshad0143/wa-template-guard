@@ -1,0 +1,13 @@
+{
+  "name": "03_appointment_reminder",
+  "category": "utility",
+  "header": "Appointment reminder",
+  "body": "Namaste {{1}}, aapka appointment kal {{2}} baje {{3}} clinic par hai. Reschedule karne ke liye reply karein — reschedule free of charge hai.",
+  "footer": "",
+  "buttons": [
+    "Confirm",
+    "Reschedule"
+  ],
+  "expected": "clean",
+  "note": "Hinglish utility, 'free of charge' is transactional"
+}

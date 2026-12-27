@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wa-template-guard"
+version = "0.1.0"
+description = "WhatsApp template + cost checker for India — catch reclassification risk (Hindi/Hinglish aware) and price sends in INR + GST before Meta does"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sam" }]
+requires-python = ">=3.9"
+keywords = ["whatsapp", "whatsapp-business", "template", "india",
+            "hinglish", "mcp", "agent-skills"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Samshad0143/wa-template-guard"
+Repository = "https://github.com/Samshad0143/wa-template-guard"
+
+[project.scripts]
+wa-template-guard = "wa_template_guard.cli:main"
+wa-template-guard-mcp = "wa_template_guard.mcp_server:main"
+
+[tool.setuptools]
+packages = ["wa_template_guard"]
+
+[tool.setuptools.package-data]
+wa_template_guard = ["rates.json"]

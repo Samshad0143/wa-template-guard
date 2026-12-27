@@ -1,0 +1,12 @@
+{
+  "name": "11_order_plus_discount",
+  "category": "utility",
+  "header": "Order update",
+  "body": "Hi {{1}}, your order {{2}} is confirmed. Good news — get 50% off on your next order with code NEXT50. Shop now!",
+  "footer": "",
+  "buttons": [
+    "Shop now"
+  ],
+  "expected": "violation",
+  "note": "order update + 50% off coupon"
+}

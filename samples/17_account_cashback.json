@@ -1,0 +1,12 @@
+{
+  "name": "17_account_cashback",
+  "category": "utility",
+  "header": "Account update",
+  "body": "Hi {{1}}, your account statement is ready. Win cashback up to ₹500 on your next recharge — use code WIN500. Hurry!",
+  "footer": "",
+  "buttons": [
+    "Recharge now"
+  ],
+  "expected": "violation",
+  "note": "statement + cashback win"
+}

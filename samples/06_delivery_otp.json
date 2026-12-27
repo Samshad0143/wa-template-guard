@@ -1,0 +1,10 @@
+{
+  "name": "06_delivery_otp",
+  "category": "utility",
+  "header": "Out for delivery",
+  "body": "Hi {{1}}, your package {{2}} is out for delivery today. Please share code {{3}} with the delivery partner.",
+  "footer": "",
+  "buttons": [],
+  "expected": "clean",
+  "note": "delivery update"
+}

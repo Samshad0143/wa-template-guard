@@ -1,0 +1,12 @@
+{
+  "name": "08_service_visit",
+  "category": "utility",
+  "header": "Service visit scheduled",
+  "body": "Namaste {{1}}, aapki AC service visit {{2}} ko {{3}} baje scheduled hai. Technician ka number visit se pehle bheja jayega.",
+  "footer": "",
+  "buttons": [
+    "Confirm visit"
+  ],
+  "expected": "clean",
+  "note": "Hinglish service visit"
+}

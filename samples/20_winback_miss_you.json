@@ -1,0 +1,12 @@
+{
+  "name": "20_winback_miss_you",
+  "category": "utility",
+  "header": "We have an update for you",
+  "body": "Hi {{1}}, we miss you! Come back and get a special price made only for you. Wapas aaiye, aaj hi order karein — sasta daam sirf aapke liye.",
+  "footer": "",
+  "buttons": [
+    "Order now"
+  ],
+  "expected": "violation",
+  "note": "win-back promo claimed as utility"
+}

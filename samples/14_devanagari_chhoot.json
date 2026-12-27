@@ -1,0 +1,12 @@
+{
+  "name": "14_devanagari_chhoot",
+  "category": "utility",
+  "header": "जानकारी",
+  "body": "नमस्ते {{1}}, आपके लिए खास जानकारी है। आज ही खरीदें और हर सामान पर 40% छूट पाएं। जल्दी करें, ऑफर सीमित समय के लिए है!",
+  "footer": "",
+  "buttons": [
+    "अभी खरीदें"
+  ],
+  "expected": "violation",
+  "note": "Devanagari promo disguised as info"
+}

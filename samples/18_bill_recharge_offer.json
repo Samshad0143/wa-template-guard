@@ -1,0 +1,12 @@
+{
+  "name": "18_bill_recharge_offer",
+  "category": "utility",
+  "header": "Bill ready",
+  "body": "Hi {{1}}, your bill of ₹{{2}} is ready. Recharge offer: ₹100 off on plans above ₹299. Offer ends soon, don't miss it!",
+  "footer": "",
+  "buttons": [
+    "Recharge"
+  ],
+  "expected": "violation",
+  "note": "bill + recharge discount"
+}

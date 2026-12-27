@@ -1,0 +1,12 @@
+{
+  "name": "09_ticket_confirmation",
+  "category": "utility",
+  "header": "Booking confirmed",
+  "body": "Hi {{1}}, your ticket for {{2}} on {{3}} is confirmed. Seat {{4}}. Please reach the venue 30 minutes early.",
+  "footer": "",
+  "buttons": [
+    "View ticket"
+  ],
+  "expected": "clean",
+  "note": "ticket confirmation"
+}

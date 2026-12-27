@@ -1,0 +1,10 @@
+{
+  "name": "07_refund_processed",
+  "category": "utility",
+  "header": "Refund processed",
+  "body": "Hi {{1}}, your refund of ₹{{2}} for order {{3}} has been processed and will reflect in your account in 3-5 working days.",
+  "footer": "",
+  "buttons": [],
+  "expected": "clean",
+  "note": "refund update"
+}

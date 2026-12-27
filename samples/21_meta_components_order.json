@@ -1,0 +1,17 @@
+{
+  "name": "order_update_v2",
+  "category": "UTILITY",
+  "language": "en",
+  "components": [
+    {"type": "HEADER", "format": "TEXT", "text": "Order update"},
+    {"type": "BODY", "text": "Hi {{1}}, your order {{2}} is out for delivery and will reach you today by {{3}}. Please keep your phone reachable.",
+     "example": {"body_text": [["Asha", "ORD-1042", "6 PM"]]}},
+    {"type": "FOOTER", "text": "Reply STOP to opt out"},
+    {"type": "BUTTONS", "buttons": [
+      {"type": "URL", "text": "Track order", "url": "https://example.com/track/{{1}}"},
+      {"type": "QUICK_REPLY", "text": "Need help"}
+    ]}
+  ],
+  "expected": "clean",
+  "note": "Meta components format, genuine utility"
+}

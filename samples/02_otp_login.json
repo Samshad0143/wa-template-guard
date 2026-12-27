@@ -1,0 +1,10 @@
+{
+  "name": "02_otp_login",
+  "category": "authentication",
+  "header": "",
+  "body": "{{1}} is your one-time code to log in. It is valid for 10 minutes. Do not share it with anyone.",
+  "footer": "",
+  "buttons": [],
+  "expected": "clean",
+  "note": "clean OTP"
+}

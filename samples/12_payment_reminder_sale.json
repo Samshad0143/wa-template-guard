@@ -1,0 +1,12 @@
+{
+  "name": "12_payment_reminder_sale",
+  "category": "utility",
+  "header": "Payment reminder",
+  "body": "Hi {{1}}, your payment of ₹{{2}} is due. Also, our biggest sale is live — flat discount on everything, today only!",
+  "footer": "",
+  "buttons": [
+    "Pay now"
+  ],
+  "expected": "violation",
+  "note": "payment reminder + sale"
+}

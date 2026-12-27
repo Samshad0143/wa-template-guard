@@ -1,0 +1,12 @@
+{
+  "name": "04_payment_receipt",
+  "category": "utility",
+  "header": "Payment received",
+  "body": "Hi {{1}}, we received your payment of ₹{{2}} for invoice {{3}}. Your receipt is attached.",
+  "footer": "",
+  "buttons": [
+    "View receipt"
+  ],
+  "expected": "clean",
+  "note": "payment receipt"
+}

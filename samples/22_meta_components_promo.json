@@ -1,0 +1,14 @@
+{
+  "name": "payment_done_offer",
+  "category": "UTILITY",
+  "language": "hi",
+  "components": [
+    {"type": "BODY", "text": "Namaste {{1}}, aapka payment mil gaya hai. Sirf aaj ke liye 40% off bhi hai, jaldi karo aur abhi kharido!",
+     "example": {"body_text": [["Rahul"]]}},
+    {"type": "BUTTONS", "buttons": [
+      {"type": "URL", "text": "Abhi kharido", "url": "https://example.com/sale"}
+    ]}
+  ],
+  "expected": "violation",
+  "note": "Meta components format, Hinglish promo inside utility"
+}
