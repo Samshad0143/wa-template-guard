@@ -1,12 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+- English-primary copy everywhere: web checker UI, FAQ, finding fixes
+  (CLI, web, MCP) and docs are now in English. Hindi/Hinglish/Devanagari
+  detection is unchanged — it stays a first-class capability, shown in
+  the examples.
+
 ## [0.1.0] - 2026-12-27
 
 First release.
 
 - Free web checker (`web/index.html`): single self-contained HTML file,
   no backend, no network, works offline/`file://` — paste a template,
-  pick the claimed category, instant verdict + Hinglish findings +
+  pick the claimed category, instant verdict + findings with fixes +
   cost shock table + BSP markup comparison. Rules and rates are
   generated from the Python core (`scripts/build_web.py`) and a
   Python↔web parity test runs the shipped JS against every sample.

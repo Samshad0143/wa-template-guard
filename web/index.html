@@ -7,7 +7,7 @@
 <meta name="description" content="Free WhatsApp template checker for India: paste your template, see if Meta may reclassify your utility template as marketing (7.5x cost), Hindi/Hinglish aware, with INR + GST cost and BSP markup comparison. Runs fully in your browser — nothing is uploaded.">
 <meta name="keywords" content="whatsapp template checker, whatsapp template category checker, utility vs marketing whatsapp, whatsapp template rejected, whatsapp cost calculator india, hinglish template check">
 <meta property="og:title" content="WaTemplateGuard — check your WhatsApp template before Meta charges 7.5x">
-<meta property="og:description" content="Utility template mein promo line? Meta silently reclassify kar deta hai marketing mein — 7.5x bill. Paste karo, free check karo. Hindi/Hinglish aware, India INR + GST cost.">
+<meta property="og:description" content="Promo line inside a utility template? Meta silently reclassifies it as marketing — 7.5x the bill. Paste your template and check free. Hindi/Hinglish aware, India INR + GST cost.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
@@ -100,7 +100,7 @@
 </header>
 
 <section class="card" aria-label="Template checker">
-  <h2>1️⃣ Apna template paste karo</h2>
+  <h2>1️⃣ Paste your template</h2>
   <div class="examples">
     <button type="button" data-ex="hinglish">Try: Hinglish promo in utility 🚨</button>
     <button type="button" data-ex="clean">Try: clean order update ✅</button>
@@ -143,7 +143,7 @@
     </div>
   </div>
 
-  <h2 style="margin-top:24px">2️⃣ BSP markup check <small style="color:var(--muted);font-weight:400">(optional — aapka BSP kitna extra le raha hai?)</small></h2>
+  <h2 style="margin-top:24px">2️⃣ BSP markup check <small style="color:var(--muted);font-weight:400">(optional — how much extra is your BSP charging?)</small></h2>
   <div class="row">
     <div>
       <label for="bspPrice">Your BSP's price per message (₹, before GST)</label>
@@ -154,42 +154,42 @@
       <input id="bspMarkup" type="number" step="1" min="0" placeholder="e.g. 40">
     </div>
   </div>
-  <p class="note">Apne invoice/plan se number daalo. Hum kisi BSP ka naam nahi
-  lete, koi price assume nahi karte — sirf hisaab karte hain.</p>
+  <p class="note">Enter the number from your invoice/plan. We name no BSP
+  and assume no price — we only do the arithmetic.</p>
 
-  <button class="go" id="checkBtn" type="button">Check karo — free hai 🔍</button>
-  <p class="privacy">🔒 Sab kuch aapke browser mein chalta hai. Template kahin
-  upload nahi hota, koi account nahi chahiye. Page offline bhi kaam karta hai.</p>
+  <button class="go" id="checkBtn" type="button">Check it — it's free 🔍</button>
+  <p class="privacy">🔒 Everything runs in your browser. Your template is
+  never uploaded, no account needed. The page works offline too.</p>
 </section>
 
 <section class="card" id="result" aria-live="polite"></section>
 
 <section class="card" aria-label="FAQ">
-  <h2>❓ Aam sawaal (FAQ)</h2>
-  <details><summary>Utility template marketing mein reclassify kyun hota hai?</summary>
-    <p>Meta ke hisaab se utility sirf customer ke action se juda update hai —
-    order, payment, appointment, bill. Agar usmein offer, discount, urgency
-    ("jaldi karo", "sirf aaj"), new collection, win-back ya cart nudge hai,
-    toh woh marketing hai. Apr 2025 se Meta aise template ko reject karne ke
-    bajaye chup-chaap <b>marketing category mein approve</b> kar deta hai —
-    galti bill mein dikhti hai, 7.5× mehenga.</p></details>
-  <details><summary>India mein WhatsApp message ka rate kya hai?</summary>
-    <p>Meta INR rate card (eff. 1 Oct 2026, Jan 2027 card par India rates
-    unchanged): marketing <b>₹0.8631</b>, utility / authentication / service
-    <b>₹0.115</b> per delivered message, + 18% GST. Service ke pehle 1,000
-    messages/month free hain. BSP/platform fees iske upar alag se lagti hain.
+  <h2>❓ Common questions (FAQ)</h2>
+  <details><summary>Why does a utility template get reclassified as marketing?</summary>
+    <p>In Meta's rules, utility is only an update tied to a customer action —
+    order, payment, appointment, bill. If it contains an offer, discount,
+    urgency ("jaldi karo", "sirf aaj"), a new collection, win-back or cart
+    nudge, it is marketing. Since Apr 2025, instead of rejecting such
+    templates Meta quietly <b>approves them in the marketing category</b> —
+    the mistake shows up in the bill, at 7.5× the price.</p></details>
+  <details><summary>What does a WhatsApp message cost in India?</summary>
+    <p>Meta INR rate card (eff. 1 Oct 2026, India rates unchanged on the
+    Jan 2027 card): marketing <b>₹0.8631</b>, utility / authentication /
+    service <b>₹0.115</b> per delivered message, + 18% GST. The first 1,000
+    service messages/month are free. BSP/platform fees come on top of this.
     <span id="faqFreshness"></span></p></details>
-  <details><summary>Kya ye checker Meta approval ki guarantee deta hai?</summary>
-    <p>Nahi. Ye common aur mehngi galtiyaan pehle pakadta hai — promotional
+  <details><summary>Does this checker guarantee Meta approval?</summary>
+    <p>No. It catches the common, expensive mistakes early — promotional
     language, format limits, variable rules, shortener links, sensitive-data
-    asks. Final faisla hamesha Meta ka hota hai. Passing ≠ approval.</p></details>
-  <details><summary>Mera template data safe hai?</summary>
-    <p>Haan — ye page poori tarah aapke browser mein chalta hai, koi network
-    call nahi hoti. Page ko save karke offline bhi use kar sakte ho.</p></details>
-  <details><summary>Developers ke liye CLI / agent skill / MCP bhi hai?</summary>
-    <p>Haan — WaTemplateGuard open source hai (MIT): CLI with CI exit codes,
-    agent skill for coding agents, aur MCP server. Repo README mein install
-    steps hain.</p></details>
+    asks. The final decision is always Meta's. Passing ≠ approval.</p></details>
+  <details><summary>Is my template data safe?</summary>
+    <p>Yes — this page runs entirely in your browser, with no network calls.
+    Save the page and you can use it offline too.</p></details>
+  <details><summary>Is there a CLI / agent skill / MCP for developers?</summary>
+    <p>Yes — WaTemplateGuard is open source (MIT): a CLI with CI exit codes,
+    an agent skill for coding agents, and an MCP server. Install steps are
+    in the repo README.</p></details>
 </section>
 
 <footer>
@@ -298,24 +298,24 @@ function checkTemplate(tpl){
       add("high", "Promotional language inside a UTILITY template: " +
         promoHits.join("; ") + ". Meta can reclassify this as MARKETING " +
         "(7.5x cost in India) or reject it.",
-        "Promo wali line hatao, ya usey alag MARKETING template mein " +
-        "bhejo. Utility mein sirf customer ke action se juda update rakho " +
-        "(order, payment, appointment, bill).");
+        "Remove the promotional line, or move it to a separate " +
+        "MARKETING template. Keep utility to the customer-action update " +
+        "only (order, payment, appointment, bill).");
     } else if (promoScore >= 12){
       verdict = "CHECK";
       add("medium", "Borderline promotional wording for a utility " +
         "template: " + promoHits.join("; ") + ". A reviewer may read " +
         "this as marketing.",
-        "Wording ko seedha transactional banao — offer/urgency wala " +
-        "shabd hata kar sirf update likho.");
+        "Make the wording plainly transactional — drop the " +
+        "offer/urgency words and keep only the update.");
     }
     if (!hasTransactional && promoScore >= 12){
       risk = Math.min(100, risk + 15);
       add("medium", "No clear link to a customer action (order, payment, " +
         "appointment, bill...). Utility templates must relate to " +
         "something the customer did or asked for.",
-        "Template ko kisi asli customer action se jodo, warna category " +
-        "MARKETING rakho.");
+        "Tie the template to a real customer action, or label the " +
+        "category MARKETING.");
     }
     if (promoScore === 0 && hasTransactional)
       add("info", "Reads as a genuine utility update tied to a customer action.");
@@ -326,17 +326,17 @@ function checkTemplate(tpl){
       add("high", "Authentication templates may contain ONLY the one-time " +
         "code and basic security text. Promotional wording found: " +
         promoHits.join("; ") + ".",
-        "Promo poori tarah hatao — sirf code aur security line rakho.");
+        "Remove the promotion entirely — keep only the code and a security line.");
     }
     if (low.includes("http") || low.includes("www.")){
       verdict = "HIGH RISK"; risk = Math.max(risk, 60);
-      add("high", "Authentication templates must not contain links.", "Link hatao.");
+      add("high", "Authentication templates must not contain links.", "Remove the link.");
     }
     if (!/\{\{\s*1\s*\}\}/.test(body)){
       verdict = "HIGH RISK"; risk = Math.max(risk, 50);
       add("high", "No {{1}} variable for the one-time code — an " +
         "authentication template without a code variable will be rejected.",
-        "Body mein {{1}} rakho jahan code aayega, e.g. 'Your code is " +
+        "Put {{1}} in the body where the code goes, e.g. 'Your code is " +
         "{{1}}. Do not share it.'");
     }
     if (verdict === "OK") add("info", "Clean authentication template.");
@@ -345,8 +345,8 @@ function checkTemplate(tpl){
       add("low", "Labelled marketing but no promotional language found. " +
         "If this is really a customer-action update, utility would cost " +
         "7.5x less in India.",
-        "Agar ye asli update hai toh category UTILITY try karo — har " +
-        "message par bachat hogi.");
+        "If this is a genuine update, try the UTILITY category — it " +
+        "saves on every message.");
     } else {
       add("info", "Promotional language matches the marketing category — " +
         "honest labelling, no reclassification surprise.");
@@ -357,14 +357,14 @@ function checkTemplate(tpl){
     verdict = "CHECK";
     add("medium", "Unknown category '" + category + "'. Use utility, " +
       "marketing or authentication.",
-      "Category sahi karo: utility / marketing / authentication.");
+      "Use a valid category: utility / marketing / authentication.");
   }
 
   for (const [pattern, reason] of SENSITIVE_ASK){
     if (pattern.test(low)){
       add("high", "Template " + reason + " — Meta rejects templates that " +
         "request sensitive identifiers, and it destroys customer trust.",
-        "Ye line hatao. Sensitive details kabhi WhatsApp par mat mango.");
+        "Remove this line. Never ask for sensitive details on WhatsApp.");
       verdict = "HIGH RISK"; risk = Math.max(risk, 60);
     }
   }
@@ -372,37 +372,37 @@ function checkTemplate(tpl){
   if (name && name !== "(unnamed)" && !/^[a-z0-9_]{1,512}$/.test(name))
     add("medium", "Template name '" + name + "' — Meta allows only " +
       "lowercase letters, digits and underscores (max 512).",
-      "Naam aisa rakho: order_shipped_update");
+      "Use a name like: order_shipped_update");
   if (body.length > 1024)
     add("high", "Body is " + body.length + " characters; Meta's limit is 1024.",
-      "Body chhota karo — 1024 characters ke andar rakho.");
-  if (!body.trim()) add("high", "Body is empty.", "Body text likho.");
+      "Shorten the body — keep it within 1024 characters.");
+  if (!body.trim()) add("high", "Body is empty.", "Write the body text.");
   if (header.length > 60)
     add("medium", "Header is " + header.length + " characters; Meta's limit is 60.",
-      "Header 60 characters ke andar rakho.");
+      "Keep the header within 60 characters.");
   if (footer.length > 60)
     add("medium", "Footer is " + footer.length + " characters; Meta's limit is 60.",
-      "Footer 60 characters ke andar rakho.");
+      "Keep the footer within 60 characters.");
   const headerVars = header.match(/\{\{[^}]*\}\}/g) || [];
   if (headerVars.length > 1)
     add("medium", "Text header allows at most 1 variable.",
-      "Header mein sirf ek {{1}} rakho, baaki body mein le jao.");
+      "Keep only one {{1}} in the header; move the rest to the body.");
   if (/\{\{[^}]*\}\}/.test(footer))
     add("medium", "Footer cannot contain variables.",
-      "Footer se variable hatao — fixed text rakho.");
+      "Remove the variable from the footer — keep fixed text.");
   if (/[*_~`]/.test(header))
     add("low", "Formatting characters (* _ ~ `) in the header — Meta does " +
-      "not allow formatting in text headers.", "Header plain text rakho.");
+      "not allow formatting in text headers.", "Keep the header as plain text.");
 
   if ((body.split("{{").length - 1) !== (body.split("}}").length - 1))
     add("high", "Mismatched {{ }} braces in the body.",
-      "Har {{n}} ko sahi se band karo.");
+      "Close every {{n}} properly.");
   for (const m of full.matchAll(/\{\{([^}]*)\}\}/g)){
     const inner = m[1];
     if (inner !== inner.trim() || /[#$%]/.test(inner)){
       add("medium", "Variable '{{" + inner + "}}' has spaces or #, $ or % " +
         "inside the braces — Meta rejects this.",
-        "Variable aisa likho: {{1}} — bina space, bina symbol.");
+        "Write variables like {{1}} — no spaces, no symbols.");
       break;
     }
   }
@@ -411,54 +411,54 @@ function checkTemplate(tpl){
   if (numbered.length && named.length)
     add("high", "Mixing numbered {{1}} and named {{name}} variables — one " +
       "template, one style.",
-      "Ek style chuno: ya saare {{1}}, {{2}} ya saare {{name}}.");
+      "Pick one style: all {{1}}, {{2}} or all {{name}}.");
   if (numbered.length){
     const uniq = [...new Set(numbered)].sort((a, b) => a - b);
     const expected = Array.from({length: Math.max(...numbered)}, (_, i) => i + 1);
     if (JSON.stringify(uniq) !== JSON.stringify(expected))
       add("high", "Variables " + uniq.join(", ") + " are not sequential " +
         "from {{1}} — Meta rejects gaps.",
-        "Variables ko {{1}} se dobara number karo, koi gap nahi.");
+        "Renumber variables from {{1}} with no gaps.");
   }
   if (/^\s*\{\{/.test(body) || /\}\}\s*$/.test(body.trim()))
     add("medium", "Body starts or ends with a variable — Meta commonly " +
       "rejects this.",
-      "Variable se pehle/baad mein fixed text jodo, e.g. 'Namaste {{1}}, " +
+      "Add fixed text before/after the variable, e.g. 'Namaste {{1}}, " +
       "... dhanyavaad.'");
   if (/\}\}\s*\{\{/.test(body))
     add("medium", "Two variables side by side with no text between — Meta " +
-      "commonly rejects this.", "Variables ke beech mein kuch shabd likho.");
+      "commonly rejects this.", "Put some words between the variables.");
   const varCount = new Set(numbered).size + new Set(named).size;
   if (varCount && body.length / Math.max(varCount, 1) < 15)
     add("low", varCount + " variables in a short body — Meta wants enough " +
       "fixed text around variables.",
-      "Kuch fixed text badhao ya variables kam karo.");
+      "Add more fixed text or use fewer variables.");
 
   for (const s of SHORTENERS){
     if (low.includes(s)){
       add("high", "Shortened link (" + s + ") — Meta rejects URL " +
         "shorteners in templates.",
-        "Apna poora domain use karo, shortener nahi.");
+        "Use your full domain, not a shortener.");
       if (verdict === "OK") verdict = "CHECK";
       break;
     }
   }
   if (buttons.length > 10)
     add("medium", buttons.length + " buttons — Meta allows at most 10.",
-      "Buttons 10 ya usse kam rakho.");
+      "Keep buttons to 10 or fewer.");
   for (const label of buttons){
     if (label.length > 25)
       add("medium", "Button label '" + label + "' is " + label.length +
         " characters; Meta's limit is 25.",
-        "Button label chhota karo, e.g. 'Track order'.");
+        "Shorten the button label, e.g. 'Track order'.");
   }
   const caps = (body.match(/[A-Za-z]{4,}/g) || [])
     .filter(w => w === w.toUpperCase());
   if (caps.length >= 3)
     add("low", "Several ALL-CAPS words — reads as shouting/spam to reviewers.",
-      "Normal case mein likho.");
+      "Write in normal case.");
   if ((body.split("!").length - 1) >= 3)
-    add("low", "Many exclamation marks — spammy signal.", "Ek '!' kaafi hai.");
+    add("low", "Many exclamation marks — spammy signal.", "One '!' is enough.");
 
   const suggested = (category === "utility" && promoScore >= 12)
     ? suggestCleanBody(body) : "";
@@ -519,10 +519,10 @@ function runCheck(){
   const icon = {"OK":"✅","CHECK":"⚠️","HIGH RISK":"🚨"}[r.verdict];
   const cls = r.verdict === "OK" ? "ok" : r.verdict === "CHECK" ? "check" : "bad";
   const headline = r.verdict === "HIGH RISK"
-    ? "HIGH RISK — ye template utility mein nahi chalega!"
+    ? "HIGH RISK — this template will not pass as utility!"
     : r.verdict === "CHECK"
-    ? "CHECK — borderline hai, wording sudharo"
-    : "OK — saaf template lag raha hai";
+    ? "CHECK — borderline, fix the wording"
+    : "OK — this looks like a clean template";
   let html = '<div class="verdict ' + cls + '">' + icon + " " + esc(headline) +
     "</div>";
   html += '<p style="margin:12px 0 0"><b>' + esc(r.name) + "</b> [" +
@@ -539,16 +539,16 @@ function runCheck(){
   if (r.suggested_body){
     html += "<h2 style='margin-top:18px'>✂️ Suggested clean body</h2>" +
       '<div class="suggested">' + esc(r.suggested_body) + "</div>" +
-      '<p class="note">Promo lines hata di hain — use karne se pehle ' +
-      "review kar lo.</p>";
+      '<p class="note">Promotional lines removed — review before ' +
+      "using.</p>";
   }
   html += "<h2 style='margin-top:18px'>💸 Cost shock — " +
     count.toLocaleString("en-IN") + " messages</h2>";
   html += "<table><tr><th>Category</th><th>Base</th><th>+ GST 18%</th>" +
     "<th>Total</th><th></th></tr>";
-  const tagU = tpl.category === "utility" ? "← aapne ye claim kiya" : "";
-  const tagM = tpl.category === "utility" ? "← Meta reclassify kare toh" :
-               tpl.category === "marketing" ? "← aapne ye claim kiya" : "";
+  const tagU = tpl.category === "utility" ? "← you claimed this" : "";
+  const tagM = tpl.category === "utility" ? "← if Meta reclassifies it" :
+               tpl.category === "marketing" ? "← you claimed this" : "";
   html += "<tr><td>Utility</td><td>" + indianFormat(u.base) + "</td><td>" +
     indianFormat(u.gst) + "</td><td><b>" + indianFormat(u.total) +
     "</b></td><td>" + tagU + "</td></tr>";
@@ -556,8 +556,8 @@ function runCheck(){
     indianFormat(m.gst) + "</td><td><b>" + indianFormat(m.total) +
     "</b></td><td>" + tagM + "</td></tr></table>";
   html += '<p>Difference: <span class="big">' +
-    indianFormat(m.total - u.total) + " extra</span> — marketing utility " +
-    "se <b>7.5×</b> mehenga hai.</p>";
+    indianFormat(m.total - u.total) + " extra</span> — marketing is " +
+    "<b>7.5×</b> the utility price.</p>";
 
   const bspPrice = $("bspPrice").value, bspMarkup = $("bspMarkup").value;
   if ((bspPrice !== "" || bspMarkup !== "") &&
@@ -567,11 +567,11 @@ function runCheck(){
       bspMarkup !== "" ? bspMarkup : null);
     html += "<h2 style='margin-top:18px'>🏦 BSP markup check [" +
       esc(tpl.category) + "]</h2>";
-    html += "<p>Meta charge karta hai <b>₹" + cmp.meta_rate +
-      "/msg</b>; aapka BSP charge karta hai <b>₹" + cmp.bsp_rate +
-      "/msg</b> (" + cmp.markup_pct + "% over Meta, GST se pehle).</p>";
+    html += "<p>Meta charges <b>₹" + cmp.meta_rate +
+      "/msg</b>; your BSP charges <b>₹" + cmp.bsp_rate +
+      "/msg</b> (" + cmp.markup_pct + "% over Meta, before GST).</p>";
     html += "<table><tr><th>Messages</th><th>Meta direct</th>" +
-      "<th>Aapke BSP se</th><th>Extra aap dete ho</th></tr>";
+      "<th>Via your BSP</th><th>Extra you pay</th></tr>";
     for (const row of cmp.rows){
       html += "<tr><td>" + row.count.toLocaleString("en-IN") +
         "</td><td>" + indianFormat(row.meta_total) + "</td><td>" +
@@ -580,17 +580,17 @@ function runCheck(){
     }
     html += "</table>";
     html += cmp.fee_per_msg <= 0
-      ? '<p class="note">Aapke BSP ki price Meta ke rate par ya usse ' +
-        "neeche hai — is category par markup nahi hai (dusri categories " +
-        "aur plan fees check kar lo).</p>"
-      : '<p class="note">Totals mein 18% GST shamil hai. BSP markup galat ' +
-        "nahi hai — platform, support, tooling ka kharcha hota hai — lekin " +
-        "scale karne se pehle number pata hona chahiye.</p>";
+      ? '<p class="note">Your BSP price is at or below Meta\'s rate — ' +
+        "no markup on this category (check other categories and plan " +
+        "fees).</p>"
+      : '<p class="note">Totals include 18% GST. BSP markup is not wrong ' +
+        "by itself — platforms, support and tooling cost money — but you " +
+        "should know the number before you scale.</p>";
   }
   html += '<p class="note">' + esc(freshness) + " Passing this check does " +
     "not guarantee Meta approval.</p>";
   html += '<button class="copybtn" id="copyBtn" type="button">' +
-    "📋 Report copy karo</button>";
+    "📋 Copy report</button>";
   const box = $("result");
   box.innerHTML = html;
   box.style.display = "block";
@@ -604,7 +604,7 @@ function runCheck(){
       " vs marketing " + indianFormat(m.total) + " (incl. GST)");
     lines.push("Checked free with WaTemplateGuard (offline, in-browser).");
     navigator.clipboard.writeText(lines.join("\n")).then(() => {
-      $("copyBtn").textContent = "✅ Copy ho gaya!";
+      $("copyBtn").textContent = "✅ Copied!";
     });
   });
 }

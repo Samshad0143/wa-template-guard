@@ -27,8 +27,8 @@ python3 -m wa_template_guard check samples/13_hinglish_jaldi.json --count 50000
     (Hinglish); 'only today' urgency; price-promotion language; urgency
     (Hinglish: 'jaldi'). Meta can reclassify this as MARKETING (7.5x cost
     in India) or reject it.
-    Fix: Promo wali line hatao, ya usey alag MARKETING template mein bhejo.
-    Utility mein sirf customer ke action se juda update rakho (order,
+    Fix: Remove the promotional line, or move it to a separate MARKETING
+    template. Keep utility to the customer-action update only (order,
     payment, appointment, bill).
 
   Suggested clean body (promo lines removed — review before use):
@@ -81,7 +81,7 @@ make it a pre-submit gate.
 Open [`web/index.html`](web/index.html) in any browser — or host that
 single file anywhere (GitHub Pages, Netlify, your own site). Paste a
 template, pick the category you will claim, and get the verdict,
-Hinglish findings with fixes, the utility-vs-marketing cost shock
+findings with plain-language fixes, the utility-vs-marketing cost shock
 table, and a BSP markup comparison. It runs fully offline; your
 template is never uploaded.
 

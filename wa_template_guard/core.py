@@ -344,25 +344,25 @@ def check_template(tpl: dict) -> dict:
                 + "; ".join(promo_hits)
                 + ". Meta can reclassify this as MARKETING (7.5x cost in "
                   "India) or reject it.",
-                "Promo wali line hatao, ya usey alag MARKETING template "
-                "mein bhejo. Utility mein sirf customer ke action se juda "
-                "update rakho (order, payment, appointment, bill).")
+                "Remove the promotional line, or move it to a separate "
+                "MARKETING template. Keep utility to the customer-action "
+                "update only (order, payment, appointment, bill).")
         elif promo_score >= 12:
             verdict = "CHECK"
             add("medium",
                 "Borderline promotional wording for a utility template: "
                 + "; ".join(promo_hits)
                 + ". A reviewer may read this as marketing.",
-                "Wording ko seedha transactional banao — offer/urgency "
-                "wala shabd hata kar sirf update likho.")
+                "Make the wording plainly transactional — drop the "
+                "offer/urgency words and keep only the update.")
         if not has_transactional and promo_score >= 12:
             risk = min(100, risk + 15)
             add("medium",
                 "No clear link to a customer action (order, payment, "
                 "appointment, bill...). Utility templates must relate to "
                 "something the customer did or asked for.",
-                "Template ko kisi asli customer action se jodo, warna "
-                "category MARKETING rakho.")
+                "Tie the template to a real customer action, or label "
+                "the category MARKETING.")
         if promo_score == 0 and has_transactional:
             add("info", "Reads as a genuine utility update tied to a "
                         "customer action.")
@@ -374,12 +374,12 @@ def check_template(tpl: dict) -> dict:
                 "Authentication templates may contain ONLY the one-time "
                 "code and basic security text. Promotional wording found: "
                 + "; ".join(promo_hits) + ".",
-                "Promo poori tarah hatao — sirf code aur security line rakho.")
+                "Remove the promotion entirely — keep only the code and a security line.")
         if "http" in low or "www." in low:
             verdict = "HIGH RISK"
             risk = max(risk, 60)
             add("high", "Authentication templates must not contain links.",
-                "Link hatao.")
+                "Remove the link.")
         if not re.search(r"\{\{\s*1\s*\}\}", body):
             verdict = "HIGH RISK"
             risk = max(risk, 50)
@@ -387,7 +387,7 @@ def check_template(tpl: dict) -> dict:
                 "No {{1}} variable for the one-time code — an "
                 "authentication template without a code variable will be "
                 "rejected.",
-                "Body mein {{1}} rakho jahan code aayega, e.g. "
+                "Put {{1}} in the body where the code goes, e.g. "
                 "'Your code is {{1}}. Do not share it.'")
         if verdict == "OK":
             add("info", "Clean authentication template.")
@@ -397,8 +397,8 @@ def check_template(tpl: dict) -> dict:
                 "Labelled marketing but no promotional language found. If "
                 "this is really a customer-action update, utility would "
                 "cost 7.5x less in India.",
-                "Agar ye asli update hai toh category UTILITY try karo — "
-                "har message par bachat hogi.")
+                "If this is a genuine update, try the UTILITY category — "
+                "it saves on every message.")
         else:
             add("info", "Promotional language matches the marketing "
                         "category — honest labelling, no reclassification "
@@ -410,7 +410,7 @@ def check_template(tpl: dict) -> dict:
         add("medium",
             f"Unknown category '{category}'. Use utility, marketing or "
             "authentication.",
-            "Category sahi karo: utility / marketing / authentication.")
+            "Use a valid category: utility / marketing / authentication.")
 
     # --- sensitive-data asks (policy risk in any category) --------------
     for pattern, reason in SENSITIVE_ASK:
@@ -418,7 +418,7 @@ def check_template(tpl: dict) -> dict:
             add("high",
                 f"Template {reason} — Meta rejects templates that request "
                 "sensitive identifiers, and it destroys customer trust.",
-                "Ye line hatao. Sensitive details kabhi WhatsApp par mat mango.")
+                "Remove this line. Never ask for sensitive details on WhatsApp.")
             verdict = "HIGH RISK"
             risk = max(risk, 60)
 
@@ -427,80 +427,80 @@ def check_template(tpl: dict) -> dict:
         add("medium",
             f"Template name '{name}' — Meta allows only lowercase letters, "
             "digits and underscores (max 512).",
-            "Naam aisa rakho: order_shipped_update")
+            "Use a name like: order_shipped_update")
     if t["source_format"] == "meta-components" and not t["language"]:
         add("low", "No language code in the template JSON.",
-            "language add karo, e.g. \"en\" ya \"hi\".")
+            "Add a language code, e.g. \"en\" or \"hi\".")
     if len(body) > 1024:
         add("high", f"Body is {len(body)} characters; Meta's limit is 1024.",
-            "Body chhota karo — 1024 characters ke andar rakho.")
+            "Shorten the body — keep it within 1024 characters.")
     if not body.strip():
-        add("high", "Body is empty.", "Body text likho.")
+        add("high", "Body is empty.", "Write the body text.")
     if len(header) > 60:
         add("medium", f"Header is {len(header)} characters; Meta's limit is 60.",
-            "Header 60 characters ke andar rakho.")
+            "Keep the header within 60 characters.")
     if len(footer) > 60:
         add("medium", f"Footer is {len(footer)} characters; Meta's limit is 60.",
-            "Footer 60 characters ke andar rakho.")
+            "Keep the footer within 60 characters.")
     header_vars = re.findall(r"\{\{[^}]*\}\}", header)
     if len(header_vars) > 1:
         add("medium", "Text header allows at most 1 variable.",
-            "Header mein sirf ek {{1}} rakho, baaki body mein le jao.")
+            "Keep only one {{1}} in the header; move the rest to the body.")
     if re.search(r"\{\{[^}]*\}\}", footer):
         add("medium", "Footer cannot contain variables.",
-            "Footer se variable hatao — fixed text rakho.")
+            "Remove the variable from the footer — keep fixed text.")
     if re.search(r"\*|_|~|`", header) and t["header_format"] == "TEXT":
         add("low", "Formatting characters (* _ ~ `) in the header — Meta "
                    "does not allow formatting in text headers.",
-            "Header plain text rakho.")
+            "Keep the header as plain text.")
 
     # variables: braces, style mixing, sequence, position, density
     if body.count("{{") != body.count("}}"):
         add("high", "Mismatched {{ }} braces in the body.",
-            "Har {{n}} ko sahi se band karo.")
+            "Close every {{n}} properly.")
     for inner in re.findall(r"\{\{([^}]*)\}\}", full):
         if inner != inner.strip() or re.search(r"[#$%]", inner):
             add("medium",
                 f"Variable '{{{{{inner}}}}}' has spaces or #, $ or % inside "
                 "the braces — Meta rejects this.",
-                "Variable aisa likho: {{1}} — bina space, bina symbol.")
+                "Write variables like {{1}} — no spaces, no symbols.")
             break
     numbered = [int(v) for v in re.findall(r"\{\{\s*(\d+)\s*\}\}", full)]
     named = re.findall(r"\{\{\s*([a-z][a-z0-9_]*)\s*\}\}", full)
     if numbered and named:
         add("high", "Mixing numbered {{1}} and named {{name}} variables — "
                     "one template, one style.",
-            "Ek style chuno: ya saare {{1}}, {{2}} ya saare {{name}}.")
+            "Pick one style: all {{1}}, {{2}} or all {{name}}.")
     if numbered:
         expected = list(range(1, max(numbered) + 1))
         if sorted(set(numbered)) != expected:
             add("high",
                 f"Variables {sorted(set(numbered))} are not sequential "
                 "from {{1}} — Meta rejects gaps.",
-                "Variables ko {{1}} se dobara number karo, koi gap nahi.")
+                "Renumber variables from {{1}} with no gaps.")
     if re.match(r"\s*\{\{", body) or re.search(r"\}\}\s*$", body.strip()):
         add("medium",
             "Body starts or ends with a variable — Meta commonly rejects "
             "this.",
-            "Variable se pehle/baad mein fixed text jodo, e.g. "
+            "Add fixed text before/after the variable, e.g. "
             "'Namaste {{1}}, ... dhanyavaad.'")
     if re.search(r"\}\}\s*\{\{", body):
         add("medium", "Two variables side by side with no text between — "
                       "Meta commonly rejects this.",
-            "Variables ke beech mein kuch shabd likho.")
+            "Put some words between the variables.")
     var_count = len(set(numbered)) + len(set(named))
     if var_count and len(body) / max(var_count, 1) < 15:
         add("low",
             f"{var_count} variables in a short body — Meta wants enough "
             "fixed text around variables.",
-            "Kuch fixed text badhao ya variables kam karo.")
+            "Add more fixed text or use fewer variables.")
     if var_count and t["source_format"] == "meta-components" \
             and not t["samples"].get("body"):
         add("medium",
             "No sample values (example.body_text) — Meta's reviewers need "
             "samples to judge the template, and missing samples are a "
             "common rejection reason.",
-            "example.body_text mein har variable ki sample value do.")
+            "Give a sample value for every variable in example.body_text.")
 
     # links & buttons
     for s in SHORTENERS:
@@ -508,13 +508,13 @@ def check_template(tpl: dict) -> dict:
             add("high",
                 f"Shortened link ({s}) — Meta rejects URL shorteners in "
                 "templates.",
-                "Apna poora domain use karo, shortener nahi.")
+                "Use your full domain, not a shortener.")
             if verdict == "OK":
                 verdict = "CHECK"
             break
     if len(buttons) > 10:
         add("medium", f"{len(buttons)} buttons — Meta allows at most 10.",
-            "Buttons 10 ya usse kam rakho.")
+            "Keep buttons to 10 or fewer.")
     url_btns = [b for b in detail if (b.get("type") or "").upper() == "URL"]
     phone_btns = [b for b in detail
                   if (b.get("type") or "").upper() == "PHONE_NUMBER"]
@@ -522,36 +522,36 @@ def check_template(tpl: dict) -> dict:
                  if (b.get("type") or "").upper() == "COPY_CODE"]
     if len(url_btns) > 2:
         add("medium", f"{len(url_btns)} URL buttons — at most 2 allowed.",
-            "URL buttons 2 tak rakho.")
+            "Keep URL buttons to at most 2.")
     if len(phone_btns) > 1:
         add("medium", "More than 1 phone-number button — at most 1 allowed.",
-            "Ek hi phone button rakho.")
+            "Keep only one phone button.")
     if len(copy_btns) > 1:
         add("medium", "More than 1 copy-code button — at most 1 allowed.",
-            "Ek hi copy-code button rakho.")
+            "Keep only one copy-code button.")
     for b in detail:
         label = b.get("text") or ""
         if len(label) > 25:
             add("medium",
                 f"Button label '{label}' is {len(label)} characters; "
                 "Meta's limit is 25.",
-                "Button label chhota karo, e.g. 'Track order'.")
+                "Shorten the button label, e.g. 'Track order'.")
         url = str(b.get("url") or "")
         if len(url) > 2000:
             add("medium", "Button URL over 2000 characters.",
-                "URL chhota karo.")
+                "Shorten the URL.")
         if url and "{{" in url and not re.search(r"\{\{\s*\d+\s*\}\}$", url):
             add("low", "URL button variable should be at the very end of "
                        "the URL.",
-                "URL aisa rakho: https://example.com/track/{{1}}")
+                "Shape the URL like: https://example.com/track/{{1}}")
 
     caps_words = [w for w in re.findall(r"[A-Za-z]{4,}", body) if w.isupper()]
     if len(caps_words) >= 3:
         add("low", "Several ALL-CAPS words — reads as shouting/spam to "
-                   "reviewers.", "Normal case mein likho.")
+                   "reviewers.", "Write in normal case.")
     if body.count("!") >= 3:
         add("low", "Many exclamation marks — spammy signal.",
-            "Ek '!' kaafi hai.")
+            "One '!' is enough.")
 
     notes = [
         "Template messages can be sent any time to opted-in users; "

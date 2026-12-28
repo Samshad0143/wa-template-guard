@@ -2,8 +2,8 @@
 
 `index.html` is the free web checker: one self-contained file, no
 backend, no network calls, works offline and from `file://`. Paste a
-template, pick the claimed category, get the verdict, Hinglish
-findings with fixes, the utility-vs-marketing cost shock table, and a
+template, pick the claimed category, get the verdict, findings
+with plain-language fixes, the utility-vs-marketing cost shock table, and a
 BSP markup comparison. Nothing you paste leaves the browser.
 
 ## Hosting
