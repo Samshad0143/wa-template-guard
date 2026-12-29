@@ -5,9 +5,11 @@ it as marketing and charges you 7.5x.**
 
 Hindi/Hinglish-aware template checker + India cost estimator for the
 official WhatsApp Business Platform. **Free web checker** (one HTML
-file, runs offline in your browser), CLI, agent skill for all coding
-agents, and an MCP server. No dependencies, no network, no API keys,
+file, runs in your browser), CLI, agent skill for all coding
+agents, and an MCP server. No dependencies, no API keys,
 never sends a message, nothing you paste leaves your machine.
+(The web page loads only the Inter font stylesheet externally;
+the checker itself makes no network calls with your template.)
 
 ## The expensive mistake this catches
 
@@ -82,8 +84,9 @@ Open [`web/index.html`](web/index.html) in any browser — or host that
 single file anywhere (GitHub Pages, Netlify, your own site). Paste a
 template, pick the category you will claim, and get the verdict,
 findings with plain-language fixes, the utility-vs-marketing cost shock
-table, and a BSP markup comparison. It runs fully offline; your
-template is never uploaded.
+table, and a BSP markup comparison. Your template is never uploaded; the checker
+runs entirely in your browser (only the font stylesheet loads externally,
+and the page still works offline with a system-font fallback).
 
 ## Quick start
 

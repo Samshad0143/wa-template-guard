@@ -1,7 +1,9 @@
 # WaTemplateGuard web checker
 
 `index.html` is the free web checker: one self-contained file, no
-backend, no network calls, works offline and from `file://`. Paste a
+backend; the checker makes no network calls with your template
+(only the Inter font stylesheet loads externally) and it works
+offline and from `file://` with a system-font fallback. Paste a
 template, pick the claimed category, get the verdict, findings
 with plain-language fixes, the utility-vs-marketing cost shock table, and a
 BSP markup comparison. Nothing you paste leaves the browser.

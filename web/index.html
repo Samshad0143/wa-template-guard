@@ -10,195 +10,410 @@
 <meta property="og:description" content="Promo line inside a utility template? Meta silently reclassifies it as marketing — 7.5x the bill. Paste your template and check free. Hindi/Hinglish aware, India INR + GST cost.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7A5F'/%3E%3Cpath d='M10 16.5l4 4L22 12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f7f4; --card:#ffffff; --ink:#14201a; --muted:#5b6b62;
-    --line:#e2e8e2; --accent:#0e7a4d; --accent-ink:#ffffff;
-    --warn-bg:#fff7e6; --warn:#9a6200; --bad-bg:#fdecec; --bad:#b3261e;
-    --good-bg:#e9f7ef; --good:#0e7a4d; --radius:16px;
-    --shadow:0 10px 30px rgba(20,40,28,.08);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#0d1512;--card:#16211b;--ink:#e8f1ec;--muted:#9db3a7;
-      --line:#26362c;--accent:#1fae6b;--warn-bg:#2c2410;--warn:#f2c14e;
-      --bad-bg:#331714;--bad:#ff8a80;--good-bg:#123324;--good:#4ade80;
-      --shadow:0 10px 30px rgba(0,0,0,.35);}
+    --bg:#FAFAF8; --card:#FFFFFF; --ink:#14161A; --muted:#5C6470;
+    --line:#E7E5E0; --accent:#0E7A5F; --accent-dark:#0B624C;
+    --accent-soft:#EAF4F0; --panel:#F5F5F1;
+    --warn-bg:#FDF6E3; --warn:#8A5A00; --bad-bg:#FDECEC; --bad:#B3261E;
+    --good-bg:#EAF4F0; --good:#0E7A5F; --radius:16px;
+    --shadow:0 1px 2px rgba(20,22,26,.04),0 12px 32px rgba(20,22,26,.06);
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,
-    "Noto Sans",sans-serif;background:var(--bg);color:var(--ink);
-    line-height:1.55}
-  .wrap{max-width:920px;margin:0 auto;padding:20px 16px 64px}
-  header{padding:28px 0 8px;text-align:center}
-  .logo{font-size:2rem;font-weight:800;letter-spacing:-.02em}
-  .logo span{color:var(--accent)}
-  .tag{color:var(--muted);max-width:640px;margin:8px auto 0;font-size:1.05rem}
-  .shock{display:inline-block;margin-top:14px;background:var(--bad-bg);
-    color:var(--bad);font-weight:700;padding:8px 14px;border-radius:999px;
-    font-size:.95rem}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @media(max-width:640px){.wrap{padding:0 16px}}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;
+    background:rgba(250,250,248,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:28px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);
+    font-weight:650;font-size:15.5px;letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);
+    display:grid;place-items:center;flex:none}
+  .brand-mark svg{display:block}
+  .main-nav{display:flex;gap:24px;margin-left:auto}
+  .main-nav a{color:var(--muted);font-size:14px;font-weight:500;
+    display:inline-flex;align-items:center;min-height:44px}
+  .main-nav a:hover{color:var(--ink);text-decoration:none}
+  .header-cta{margin-left:4px;background:var(--ink);color:#fff;
+    font-size:14px;font-weight:600;padding:0 16px;height:38px;
+    display:inline-flex;align-items:center;border-radius:10px;flex:none}
+  .header-cta:hover{background:#262A31;text-decoration:none}
+  @media(max-width:640px){
+    .main-nav a.nav-hide{display:none}
+    .header-inner{gap:14px}
+    .brand{font-size:15px}
+  }
+
+  /* Hero */
+  .hero{text-align:center;padding:72px 0 40px;max-width:780px;margin:0 auto;
+    animation:rise .5s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);background:var(--card);border-radius:999px;
+    padding:6px 14px;font-size:11px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+  h1{font-size:clamp(34px,5vw,52px);font-weight:650;letter-spacing:-.03em;
+    line-height:1.08;margin:24px 0 0}
+  h1 .accent{color:var(--accent)}
+  .subhead{color:var(--muted);font-size:17px;line-height:1.65;
+    max-width:640px;margin:20px auto 0}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:0 24px;border-radius:12px;font-size:15px;
+    font-weight:600;transition:background .15s,border-color .15s,transform .15s}
+  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+  .btn-primary:hover{background:var(--accent-dark);text-decoration:none}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:#D8D5CE;text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .hero-note{color:var(--muted);font-size:13.5px;margin-top:16px}
+  @media(max-width:640px){.hero{padding:44px 0 32px}.subhead{font-size:16px}
+    .cta-row{flex-direction:column;align-items:center}
+    .cta-row .btn{width:100%;max-width:340px}}
+
+  /* Stat strip */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    max-width:860px;margin:8px auto 0;animation:rise .5s .08s ease-out both}
+  .stat{background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 16px;text-align:center}
+  .stat b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+  .stat b.bad{color:var(--bad)}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
+  @media(max-width:640px){
+    .stats{gap:10px}.stat{padding:16px 8px}.stat b{font-size:20px}
+    .stat span{font-size:11.5px}
+  }
+
+  /* Tool card */
   .card{background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);box-shadow:var(--shadow);
-    padding:20px;margin-top:20px}
-  h2{margin:0 0 12px;font-size:1.15rem}
-  label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
-  label small{color:var(--muted);font-weight:400}
-  textarea,input,select{width:100%;padding:12px;border:1px solid var(--line);
-    border-radius:10px;background:var(--bg);color:var(--ink);
-    font:inherit;font-size:1rem}
-  textarea{min-height:110px;resize:vertical}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:640px){.row{grid-template-columns:1fr}}
-  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    border-radius:var(--radius);box-shadow:var(--shadow)}
+  .tool{margin-top:40px;padding:32px;animation:rise .5s .14s ease-out both}
+  .tool-head{display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;flex-wrap:wrap}
+  .tool-head h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}
+  .tool-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .examples-label{font-size:11px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+  .examples{display:flex;flex-wrap:wrap;gap:8px}
   .examples button{border:1px solid var(--line);background:var(--bg);
-    color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;
-    font:inherit;font-size:.9rem}
-  .examples button:hover{border-color:var(--accent)}
-  .go{width:100%;margin-top:18px;background:var(--accent);
-    color:var(--accent-ink);border:0;border-radius:12px;padding:15px;
-    font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+    color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;
+    cursor:pointer;font:inherit;font-size:13.5px;font-weight:500;
+    transition:border-color .15s,background .15s}
+  .examples button:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .form-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;
+    gap:32px;margin-top:8px}
+  @media(max-width:860px){.form-grid{grid-template-columns:1fr;gap:24px}}
+  label{display:block;font-weight:600;margin:20px 0 6px;font-size:13.5px}
+  label small{color:var(--muted);font-weight:400}
+  textarea,input,select{width:100%;padding:11px 14px;min-height:48px;
+    border:1px solid var(--line);border-radius:10px;background:var(--bg);
+    color:var(--ink);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+  textarea{min-height:196px;resize:vertical;line-height:1.6}
+  @media(max-width:860px){textarea{min-height:140px}}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(14,122,95,.14);background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  .tip{margin-top:24px;background:var(--accent-soft);border:1px solid #DCEAE3;
+    border-radius:12px;padding:16px 20px;font-size:14px;color:#23443A;line-height:1.65}
+  .tip b{color:var(--ink)}
+  .side-panel{background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:8px 20px 20px;height:fit-content}
+  .side-panel h3{margin:16px 0 0;font-size:15px;font-weight:650;letter-spacing:-.01em}
+  .side-panel .note{margin:10px 0 0}
+  .go{width:100%;margin-top:24px;background:var(--accent);color:#fff;
+    border:0;border-radius:12px;min-height:52px;padding:14px;
+    font:inherit;font-size:16px;font-weight:650;cursor:pointer;
+    transition:background .15s,transform .15s}
+  .go:hover{background:var(--accent-dark)}
   .go:active{transform:translateY(1px)}
-  .privacy{color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
-  #result{display:none}
-  .verdict{border-radius:12px;padding:16px;font-weight:700;font-size:1.15rem}
+  .privacy{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0;line-height:1.55}
+  @media(max-width:640px){.tool{padding:24px 20px}}
+
+  /* Result */
+  #result{display:none;margin-top:24px;padding:32px;scroll-margin-top:76px}
+  #checker,#how,#faq{scroll-margin-top:76px}
+  @media(max-width:640px){#result{padding:24px 20px}}
+  #result h2{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
+  .verdict{border-radius:12px;padding:16px 20px;font-weight:650;font-size:17px;
+    letter-spacing:-.01em}
   .verdict.ok{background:var(--good-bg);color:var(--good)}
   .verdict.check{background:var(--warn-bg);color:var(--warn)}
   .verdict.bad{background:var(--bad-bg);color:var(--bad)}
-  .riskbar{height:10px;background:var(--line);border-radius:99px;
+  .riskbar{height:8px;background:var(--line);border-radius:99px;
     margin:12px 0 4px;overflow:hidden}
   .riskbar i{display:block;height:100%;background:var(--bad);
     border-radius:99px;transition:width .4s}
-  .finding{border-left:4px solid var(--line);padding:8px 12px;margin:10px 0}
+  .finding{border-left:3px solid var(--line);padding:8px 0 8px 16px;margin:14px 0;
+    font-size:15px}
   .finding.high{border-color:var(--bad)}
-  .finding.medium{border-color:var(--warn)}
+  .finding.medium{border-color:#D9A400}
   .finding.info{border-color:var(--good)}
   .finding .fix{color:var(--muted);margin-top:2px}
-  .suggested{background:var(--bg);border:1px dashed var(--line);
-    border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word}
-  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.98rem}
-  th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
+  .suggested{background:var(--bg);border:1px dashed #D8D5CE;
+    border-radius:10px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;
+    font-size:15px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+  table{width:100%;min-width:540px;border-collapse:collapse;font-size:15px}
+  th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted)}
+  th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);
+    white-space:nowrap}
   th:first-child,td:first-child{text-align:left}
-  .big{font-size:1.25rem;font-weight:800;color:var(--bad)}
-  .note{color:var(--muted);font-size:.9rem}
-  .copybtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);
-    border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit;
-    margin-top:14px}
-  details{border-top:1px solid var(--line);padding:12px 0}
-  details summary{cursor:pointer;font-weight:600}
-  footer{color:var(--muted);font-size:.9rem;text-align:center;margin-top:36px}
-  a{color:var(--accent)}
+  .big{font-size:20px;font-weight:700;color:var(--bad);letter-spacing:-.01em}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.6}
+  @media(max-width:640px){
+    table{min-width:0;font-size:13.5px}
+    th,td{padding:9px 6px}
+    th{letter-spacing:.04em}
+    th:nth-child(5),td:nth-child(5){display:none}
+  }
+  .copybtn{border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;
+    font:inherit;font-size:14px;font-weight:600;margin-top:16px}
+  .copybtn:hover{border-color:var(--accent)}
+
+  /* Sections */
+  .section{padding:64px 0 0}
+  .section-head{max-width:640px}
+  .section-head .eyebrow{margin-bottom:16px}
+  .section-head h2{margin:0;font-size:clamp(26px,3.4vw,34px);font-weight:650;
+    letter-spacing:-.025em;line-height:1.15}
+  .section-head p{color:var(--muted);margin:12px 0 0;font-size:15.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px}
+  .step-num{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent);font-weight:700;font-size:14px;display:grid;place-items:center}
+  .step h3{margin:16px 0 6px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .faq{margin-top:32px;padding:8px 32px}
+  @media(max-width:640px){.faq{padding:8px 20px}}
+  details{border-top:1px solid var(--line);padding:4px 0}
+  details:first-child{border-top:0}
+  details summary{cursor:pointer;font-weight:600;font-size:15.5px;
+    padding:14px 0;min-height:44px;list-style-position:outside}
+  details p{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:760px}
+  details p b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);margin-top:72px;padding:36px 0 48px;
+    color:var(--muted);font-size:13.5px}
+  footer .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer p{margin:0;max-width:640px;line-height:1.65}
+  footer .footer-links{display:flex;gap:20px;flex:none}
+  footer .footer-links a{color:var(--muted);font-weight:500;
+    display:inline-flex;align-items:center;min-height:44px}
+  footer .footer-links a:hover{color:var(--ink)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero,.stats,.tool{animation:none}
+    .riskbar i,.btn,.go{transition:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="logo">🛡️ Wa<span>Template</span>Guard</div>
-  <p class="tag">Check your WhatsApp template <b>before</b> Meta rejects it —
-  or silently reclassifies your <b>utility</b> template as <b>marketing</b>
-  and charges <b>7.5×</b>. Hindi / Hinglish aware, India cost in ₹ + GST.</p>
-  <div class="shock">50,000 messages: utility ₹6,785 → marketing ₹50,923 😱</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" aria-label="WaTemplateGuard home">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      WaTemplateGuard
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-hide" href="#checker">Checker</a>
+      <a class="nav-hide" href="#how">How it works</a>
+      <a class="nav-hide" href="#faq">FAQ</a>
+      <a href="https://github.com/Samshad0143/wa-template-guard" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="header-cta" href="#checker">Check free</a>
+  </div>
 </header>
 
-<section class="card" aria-label="Template checker">
-  <h2>1️⃣ Paste your template</h2>
-  <div class="examples">
-    <button type="button" data-ex="hinglish">Try: Hinglish promo in utility 🚨</button>
-    <button type="button" data-ex="clean">Try: clean order update ✅</button>
-    <button type="button" data-ex="devanagari">Try: Devanagari छूट 🚨</button>
-    <button type="button" data-ex="honest">Try: honest marketing ✅</button>
-  </div>
-  <label for="name">Template name <small>(optional, e.g. order_shipped_update)</small></label>
-  <input id="name" placeholder="my_template" autocomplete="off">
-  <div class="row">
-    <div>
-      <label for="category">Category you will claim</label>
-      <select id="category">
-        <option value="utility" selected>Utility (₹0.115/msg)</option>
-        <option value="marketing">Marketing (₹0.8631/msg)</option>
-        <option value="authentication">Authentication / OTP (₹0.115/msg)</option>
-      </select>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i>Free · Open source · India pricing</span>
+    <h1>Check your WhatsApp template before Meta charges <span class="accent">7.5×</span></h1>
+    <p class="subhead">A promo line inside a utility template can get it silently
+    reclassified as marketing. Paste your template and see the risk — Hindi and
+    Hinglish aware, with the real cost in ₹ + GST.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#checker">Check my template</a>
+      <a class="btn btn-ghost" href="https://github.com/Samshad0143/wa-template-guard" target="_blank" rel="noopener">View on GitHub</a>
     </div>
-    <div>
-      <label for="count">Messages you plan to send</label>
-      <select id="count">
-        <option value="1000">1,000</option>
-        <option value="10000" selected>10,000</option>
-        <option value="50000">50,000</option>
-        <option value="100000">1,00,000</option>
-      </select>
-    </div>
-  </div>
-  <label for="header">Header <small>(optional, max 60 characters)</small></label>
-  <input id="header" placeholder="Order shipped" autocomplete="off">
-  <label for="body">Body</label>
-  <textarea id="body" placeholder="Namaste {{1}}, aapka order {{2}} ship ho gaya hai..."></textarea>
-  <div class="row">
-    <div>
-      <label for="footer">Footer <small>(optional)</small></label>
-      <input id="footer" placeholder="Reply STOP to opt out" autocomplete="off">
-    </div>
-    <div>
-      <label for="buttons">Buttons <small>(comma separated, optional)</small></label>
-      <input id="buttons" placeholder="Track order, Help" autocomplete="off">
-    </div>
-  </div>
+    <p class="hero-note">No account. Your template never leaves your browser.</p>
+  </section>
 
-  <h2 style="margin-top:24px">2️⃣ BSP markup check <small style="color:var(--muted);font-weight:400">(optional — how much extra is your BSP charging?)</small></h2>
-  <div class="row">
-    <div>
-      <label for="bspPrice">Your BSP's price per message (₹, before GST)</label>
-      <input id="bspPrice" type="number" step="0.0001" min="0" placeholder="e.g. 1.20 for marketing">
+  <section class="stats" aria-label="India message pricing">
+    <div class="stat"><b>₹0.115</b><span>per utility message in India</span></div>
+    <div class="stat"><b class="bad">₹0.8631</b><span>per marketing message in India</span></div>
+    <div class="stat"><b>7.5×</b><span>₹6,785 → ₹50,923 for 50,000 messages, incl. GST</span></div>
+  </section>
+
+  <section class="card tool" id="checker" aria-label="Template checker">
+    <div class="tool-head">
+      <h2>Template checker</h2>
+      <p>Runs entirely in your browser</p>
     </div>
-    <div>
-      <label for="bspMarkup">…or markup over Meta's rate (%)</label>
-      <input id="bspMarkup" type="number" step="1" min="0" placeholder="e.g. 40">
+    <p class="examples-label">Try an example</p>
+    <div class="examples">
+      <button type="button" data-ex="hinglish">Hinglish promo in utility</button>
+      <button type="button" data-ex="clean">Clean order update</button>
+      <button type="button" data-ex="devanagari">Devanagari छूट</button>
+      <button type="button" data-ex="honest">Honest marketing</button>
     </div>
-  </div>
-  <p class="note">Enter the number from your invoice/plan. We name no BSP
-  and assume no price — we only do the arithmetic.</p>
 
-  <button class="go" id="checkBtn" type="button">Check it — it's free 🔍</button>
-  <p class="privacy">🔒 Everything runs in your browser. Your template is
-  never uploaded, no account needed. The page works offline too.</p>
-</section>
+    <div class="form-grid">
+      <div>
+        <label for="name">Template name <small>(optional, e.g. order_shipped_update)</small></label>
+        <input id="name" placeholder="my_template" autocomplete="off">
+        <label for="header">Header <small>(optional, max 60 characters)</small></label>
+        <input id="header" placeholder="Order shipped" autocomplete="off">
+        <label for="body">Body</label>
+        <textarea id="body" placeholder="Namaste {{1}}, aapka order {{2}} ship ho gaya hai..."></textarea>
+        <div class="row">
+          <div>
+            <label for="footer">Footer <small>(optional)</small></label>
+            <input id="footer" placeholder="Reply STOP to opt out" autocomplete="off">
+          </div>
+          <div>
+            <label for="buttons">Buttons <small>(comma separated, optional)</small></label>
+            <input id="buttons" placeholder="Track order, Help" autocomplete="off">
+          </div>
+        </div>
+        <div class="tip"><b>Utility means an update tied to a customer action</b> —
+        order, payment, appointment or bill. One offer or urgency line
+        ("jaldi karo", "sirf aaj", "40% छूट") can move the whole template
+        to marketing pricing.</div>
+      </div>
 
-<section class="card" id="result" aria-live="polite"></section>
+      <div class="side-panel">
+        <h3>Category &amp; cost</h3>
+        <label for="category">Category you will claim</label>
+        <select id="category">
+          <option value="utility" selected>Utility (₹0.115/msg)</option>
+          <option value="marketing">Marketing (₹0.8631/msg)</option>
+          <option value="authentication">Authentication / OTP (₹0.115/msg)</option>
+        </select>
+        <label for="count">Messages you plan to send</label>
+        <select id="count">
+          <option value="1000">1,000</option>
+          <option value="10000" selected>10,000</option>
+          <option value="50000">50,000</option>
+          <option value="100000">1,00,000</option>
+        </select>
 
-<section class="card" aria-label="FAQ">
-  <h2>❓ Common questions (FAQ)</h2>
-  <details><summary>Why does a utility template get reclassified as marketing?</summary>
-    <p>In Meta's rules, utility is only an update tied to a customer action —
-    order, payment, appointment, bill. If it contains an offer, discount,
-    urgency ("jaldi karo", "sirf aaj"), a new collection, win-back or cart
-    nudge, it is marketing. Since Apr 2025, instead of rejecting such
-    templates Meta quietly <b>approves them in the marketing category</b> —
-    the mistake shows up in the bill, at 7.5× the price.</p></details>
-  <details><summary>What does a WhatsApp message cost in India?</summary>
-    <p>Meta INR rate card (eff. 1 Oct 2026, India rates unchanged on the
-    Jan 2027 card): marketing <b>₹0.8631</b>, utility / authentication /
-    service <b>₹0.115</b> per delivered message, + 18% GST. The first 1,000
-    service messages/month are free. BSP/platform fees come on top of this.
-    <span id="faqFreshness"></span></p></details>
-  <details><summary>Does this checker guarantee Meta approval?</summary>
-    <p>No. It catches the common, expensive mistakes early — promotional
-    language, format limits, variable rules, shortener links, sensitive-data
-    asks. The final decision is always Meta's. Passing ≠ approval.</p></details>
-  <details><summary>Is my template data safe?</summary>
-    <p>Yes — this page runs entirely in your browser, with no network calls.
-    Save the page and you can use it offline too.</p></details>
-  <details><summary>Is there a CLI / agent skill / MCP for developers?</summary>
-    <p>Yes — WaTemplateGuard is open source (MIT): a CLI with CI exit codes,
-    an agent skill for coding agents, and an MCP server. Install steps are
-    in the repo README.</p></details>
-</section>
+        <h3 style="margin-top:28px">BSP markup check</h3>
+        <p class="note">Optional — how much extra is your BSP charging?</p>
+        <label for="bspPrice">Your BSP's price per message (₹, before GST)</label>
+        <input id="bspPrice" type="number" step="0.0001" min="0" placeholder="e.g. 1.20 for marketing">
+        <label for="bspMarkup">…or markup over Meta's rate (%)</label>
+        <input id="bspMarkup" type="number" step="1" min="0" placeholder="e.g. 40">
+        <p class="note">Enter the number from your invoice or plan. We name no BSP
+        and assume no price — we only do the arithmetic.</p>
+
+        <button class="go" id="checkBtn" type="button">Check it — it's free</button>
+        <p class="privacy">Everything runs in your browser. Your template is
+        never uploaded and no account is needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="result" aria-live="polite"></section>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>How it works</span>
+      <h2>Catch the expensive mistake before you submit</h2>
+      <p>Since April 2025, Meta often approves a promo-carrying utility template
+      in the marketing category instead of rejecting it. The mistake shows up
+      in the bill — at 7.5× the price.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Paste your template</h3>
+        <p>Name, header, body, footer and buttons — exactly as you would submit
+        them to Meta. Nothing is uploaded.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>See the reclassification risk</h3>
+        <p>Promotional wording in English, Hindi and Hinglish, format limits,
+        variable rules, shortener links and sensitive-data asks — each with a fix.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Know the real cost</h3>
+        <p>Utility vs marketing in ₹ + GST at your volume, plus an optional BSP
+        markup comparison against Meta's direct rate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="card faq">
+      <details><summary>Why does a utility template get reclassified as marketing?</summary>
+        <p>In Meta's rules, utility is only an update tied to a customer action —
+        order, payment, appointment, bill. If it contains an offer, discount,
+        urgency ("jaldi karo", "sirf aaj"), a new collection, win-back or cart
+        nudge, it is marketing. Since Apr 2025, instead of rejecting such
+        templates Meta quietly <b>approves them in the marketing category</b> —
+        the mistake shows up in the bill, at 7.5× the price.</p></details>
+      <details><summary>What does a WhatsApp message cost in India?</summary>
+        <p>Meta INR rate card (eff. 1 Oct 2026, India rates unchanged on the
+        Jan 2027 card): marketing <b>₹0.8631</b>, utility / authentication /
+        service <b>₹0.115</b> per delivered message, + 18% GST. The first 1,000
+        service messages/month are free. BSP/platform fees come on top of this.
+        <span id="faqFreshness"></span></p></details>
+      <details><summary>Does this checker guarantee Meta approval?</summary>
+        <p>No. It catches the common, expensive mistakes early — promotional
+        language, format limits, variable rules, shortener links, sensitive-data
+        asks. The final decision is always Meta's. Passing ≠ approval.</p></details>
+      <details><summary>Is my template data safe?</summary>
+        <p>Yes — the checker runs entirely in your browser. Your template is
+        never uploaded and no account is needed.</p></details>
+      <details><summary>Is there a CLI / agent skill / MCP for developers?</summary>
+        <p>Yes — WaTemplateGuard is open source (MIT): a CLI with CI exit codes,
+        an agent skill for coding agents, and an MCP server. Install steps are
+        in the repo README.</p></details>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <p>WaTemplateGuard by Sam · Open source (MIT) · <span id="freshness"></span></p>
-  <p>Not affiliated with Meta or WhatsApp. WhatsApp is a trademark of Meta
-  Platforms, Inc. This is an independent analysis tool — it never sends
-  messages and needs no API key.</p>
+  <div class="wrap footer-inner">
+    <p>WaTemplateGuard by Sam · Open source (MIT) · <span id="freshness"></span><br>
+    Not affiliated with Meta or WhatsApp. WhatsApp is a trademark of Meta
+    Platforms, Inc. This is an independent analysis tool — it never sends
+    messages and needs no API key.</p>
+    <div class="footer-links">
+      <a href="#checker">Checker</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Samshad0143/wa-template-guard" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
 </footer>
-</div>
 
 <script id="guard-data">
 /* Generated by scripts/build_web.py from wa_template_guard/core.py +
@@ -516,7 +731,7 @@ function runCheck(){
   const count = Number($("count").value);
   const r = checkTemplate(tpl);
   const u = costCalc(count, "utility"), m = costCalc(count, "marketing");
-  const icon = {"OK":"✅","CHECK":"⚠️","HIGH RISK":"🚨"}[r.verdict];
+  const icon = {"OK":"✓","CHECK":"⚠","HIGH RISK":"✖"}[r.verdict];
   const cls = r.verdict === "OK" ? "ok" : r.verdict === "CHECK" ? "check" : "bad";
   const headline = r.verdict === "HIGH RISK"
     ? "HIGH RISK — this template will not pass as utility!"
@@ -537,14 +752,14 @@ function runCheck(){
       "</div>";
   }
   if (r.suggested_body){
-    html += "<h2 style='margin-top:18px'>✂️ Suggested clean body</h2>" +
+    html += '<h2>Suggested clean body</h2>' +
       '<div class="suggested">' + esc(r.suggested_body) + "</div>" +
       '<p class="note">Promotional lines removed — review before ' +
       "using.</p>";
   }
-  html += "<h2 style='margin-top:18px'>💸 Cost shock — " +
+  html += '<h2>Cost comparison — ' +
     count.toLocaleString("en-IN") + " messages</h2>";
-  html += "<table><tr><th>Category</th><th>Base</th><th>+ GST 18%</th>" +
+  html += "<div class=\"table-wrap\"><table><tr><th>Category</th><th>Base</th><th>+ GST 18%</th>" +
     "<th>Total</th><th></th></tr>";
   const tagU = tpl.category === "utility" ? "← you claimed this" : "";
   const tagM = tpl.category === "utility" ? "← if Meta reclassifies it" :
@@ -554,7 +769,7 @@ function runCheck(){
     "</b></td><td>" + tagU + "</td></tr>";
   html += "<tr><td>Marketing</td><td>" + indianFormat(m.base) + "</td><td>" +
     indianFormat(m.gst) + "</td><td><b>" + indianFormat(m.total) +
-    "</b></td><td>" + tagM + "</td></tr></table>";
+    "</b></td><td>" + tagM + "</td></tr></table></div>";
   html += '<p>Difference: <span class="big">' +
     indianFormat(m.total - u.total) + " extra</span> — marketing is " +
     "<b>7.5×</b> the utility price.</p>";
@@ -565,12 +780,12 @@ function runCheck(){
     const cmp = bspComparison(tpl.category,
       bspPrice !== "" ? bspPrice : null,
       bspMarkup !== "" ? bspMarkup : null);
-    html += "<h2 style='margin-top:18px'>🏦 BSP markup check [" +
+    html += '<h2>BSP markup check [' +
       esc(tpl.category) + "]</h2>";
     html += "<p>Meta charges <b>₹" + cmp.meta_rate +
       "/msg</b>; your BSP charges <b>₹" + cmp.bsp_rate +
       "/msg</b> (" + cmp.markup_pct + "% over Meta, before GST).</p>";
-    html += "<table><tr><th>Messages</th><th>Meta direct</th>" +
+    html += "<div class=\"table-wrap\"><table><tr><th>Messages</th><th>Meta direct</th>" +
       "<th>Via your BSP</th><th>Extra you pay</th></tr>";
     for (const row of cmp.rows){
       html += "<tr><td>" + row.count.toLocaleString("en-IN") +
@@ -578,7 +793,7 @@ function runCheck(){
         indianFormat(row.bsp_total) + "</td><td><b>" +
         indianFormat(row.overpay) + "</b></td></tr>";
     }
-    html += "</table>";
+    html += "</table></div>";
     html += cmp.fee_per_msg <= 0
       ? '<p class="note">Your BSP price is at or below Meta\'s rate — ' +
         "no markup on this category (check other categories and plan " +
@@ -590,7 +805,7 @@ function runCheck(){
   html += '<p class="note">' + esc(freshness) + " Passing this check does " +
     "not guarantee Meta approval.</p>";
   html += '<button class="copybtn" id="copyBtn" type="button">' +
-    "📋 Copy report</button>";
+    "Copy report</button>";
   const box = $("result");
   box.innerHTML = html;
   box.style.display = "block";
@@ -604,7 +819,7 @@ function runCheck(){
       " vs marketing " + indianFormat(m.total) + " (incl. GST)");
     lines.push("Checked free with WaTemplateGuard (offline, in-browser).");
     navigator.clipboard.writeText(lines.join("\n")).then(() => {
-      $("copyBtn").textContent = "✅ Copied!";
+      $("copyBtn").textContent = "Copied";
     });
   });
 }

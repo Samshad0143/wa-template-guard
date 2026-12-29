@@ -46,11 +46,22 @@ def main() -> int:
         return 1
     data = json.dumps(guard_data(), ensure_ascii=False)
     html = html.replace(marker, data)
-    # Self-contained guarantee: no external resources, works on file://.
-    if 'src="http' in html or "src='http" in html \
-            or 'href="http' in html or "href='http" in html:
-        print("external script/img source found — page must be offline",
-              file=sys.stderr)
+    # Privacy guarantee: no external scripts/images and no network calls
+    # with template data. Only the Inter font stylesheet (with system-font
+    # fallback, so the page still works from file://) and plain links to
+    # the GitHub repo may point outside.
+    allowed = (
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        "https://github.com/Samshad0143/wa-template-guard",
+    )
+    scrubbed = html
+    for url in allowed:
+        scrubbed = scrubbed.replace(url, "")
+    if 'src="http' in scrubbed or "src='http" in scrubbed \
+            or 'href="http' in scrubbed or "href='http" in scrubbed:
+        print("unexpected external resource found — checker must stay "
+              "local-only", file=sys.stderr)
         return 1
     with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(html)
